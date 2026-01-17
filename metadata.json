@@ -1,0 +1,9 @@
+{
+  "name": "Gourmet AI Recipes",
+  "short_name": "GourmetAI",
+  "description": "Tu chef personal que captura recetas de redes sociales con un link.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}
