@@ -7,58 +7,57 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="manifest" href="./manifest.json">
-    <title>Gourmet AI - Captura Recetas Inteligentes</title>
+    <title>Universal Capture AI</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
+        :root { --ios-bg: #F2F2F7; }
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0f172a;
-            margin: 0;
-            padding: 0;
+            background-color: var(--ios-bg);
+            margin: 0; padding: 0;
             overscroll-behavior: none;
             -webkit-tap-highlight-color: transparent;
         }
-        .safe-area-bottom {
-            padding-bottom: env(safe-area-inset-bottom);
+        .glass {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(30px) saturate(190%);
+            -webkit-backdrop-filter: blur(30px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
         }
-        ::-webkit-scrollbar {
-            width: 0px;
-            background: transparent;
-        }
+        .card-shadow { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08); }
+        .safe-pb { padding-bottom: env(safe-area-inset-bottom); }
+        ::-webkit-scrollbar { width: 0; background: transparent; }
     </style>
 <script type="importmap">
 {
   "imports": {
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3",
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "@google/genai": "https://esm.sh/@google/genai@1.3.0",
+    "lucide-react": "https://esm.sh/lucide-react@0.460.0",
     "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "@google/genai": "https://esm.sh/@google/genai@^1.37.0",
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+    "react/": "https://esm.sh/react@^19.2.3/"
   }
 }
 </script>
 </head>
 <body>
     <div id="root"></div>
+    <script type="text/babel" data-type="module" src="./index.tsx"></script>
     <script>
+      // Simplificamos el registro usando una ruta relativa estándar. 
+      // El error de origen cruzado es común en sandboxes y no debe bloquear la ejecución de la app.
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          // Usamos una ruta relativa directa que es más robusta para el registro.
-          // En entornos como GitHub Pages, esto se resuelve correctamente 
-          // respecto a la URL base del repositorio.
-          navigator.serviceWorker.register('sw.js', { scope: './' })
-            .then(reg => {
-              console.log('GourmetAI: Service Worker registrado con éxito:', reg.scope);
-            })
+          navigator.serviceWorker.register('./sw.js')
+            .then(reg => console.log('PWA: Ready', reg.scope))
             .catch(err => {
-              // En algunos entornos de desarrollo con iframes cruzados, el registro puede fallar,
-              // pero la app seguirá funcionando normalmente.
-              console.warn('GourmetAI: El registro del Service Worker falló (común en previsualizaciones):', err.message);
+              console.warn('PWA: Service Worker registration skipped (expected in some preview environments):', err.message);
             });
         });
       }
     </script>
-    <script type="module" src="./index.tsx"></script>
 </body>
 </html>
